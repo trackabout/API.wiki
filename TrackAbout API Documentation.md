@@ -201,7 +201,7 @@ An example of a request with the necessary Basic Authentication headers would th
 
 With Token Authentication, the client sends a single request to the [tokens API endpoint][], which validates a human user's credentials and returns a unique token that can be used for identifying future API requests without resending the password. For Token Authentication, you will need a TrackAbout API Key. Ask TrackAbout Support for help setting this up.
 
-[tokens API endpoint]: https://test.trackabout.com/api/docs/#!/tokens/posttokensbasic_post_0
+[tokens API endpoint]: https://test.trackabout.com/api/docs/#!/tokens/posttokensbasic
 
 To generate and retrieve a token:
 
