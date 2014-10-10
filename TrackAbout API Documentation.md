@@ -29,17 +29,14 @@
     <li><a href="#sample-requests">Sample Requests</a></li>
 </ol>
 
-<a id="gettingstarted"></a>
 ## Getting Started
 
 The TrackAbout API provides a REST interface for sending data to TrackAbout, retrieving data, and recording user activity (creating records). This documentation includes requirements for using the API, descriptions of API formats and patterns, and guides and examples for common API interactions.
 
-<a id="httpvshttps"></a>
 ## HTTP vs. HTTPS
 
 All requests must be made using `https`. The TrackAbout API will not respond to requests made using an `http` URL. 
 
-<a id="useragent"></a>
 ## User-Agent
 
 All API clients should send a `User-Agent` HTTP header to identify the software and/or device making the request. TrackAbout may log the User Agent header and use it for metrics and support requests. This header will be required unless special arrangements are made with TrackAbout.
@@ -61,7 +58,6 @@ For those interested, [RFC 2616][] provides detailed specifications for the reco
 
 [RFC 2616]: http://www.ietf.org/rfc/rfc2616.txt
 
-<a id="security"></a>
 ## Security
 
 As mentioned above, all requests must be made using HTTPS. Therefore all requests are safely encrypted using SSL.
@@ -70,7 +66,6 @@ As mentioned above, all requests must be made using HTTPS. Therefore all request
 
 All requests made are safely wrapped in database transactions. Meaning if there is an unrecoverable error, for example if the connection was dropped, during the request and/or processing, the database will safely rollback any data changes to avoid inconsistent/invalid data.
 
-<a id="rest"></a>
 ## REST Concepts
 
 ### Request Methods
@@ -88,12 +83,11 @@ An *idempotent* request can be re-sent any number of times and have the same eff
 
 `POST` requests are defined as being non-idempotent. A simple example is a request for creating a new resource; repeated `POST` requests will create multiple instances of resources with different unique IDs, or repeated requests may fail due to uniqueness requirements. In the TrackAbout API, some other requests are defined as `POST` because of significant side effects, such as creating records or modifying asset history.
 
-<a id="interactivedocumentation"></a>
 ## Interactive Documentation
 
 The TrackAbout API offers an interactive [documentation page][swagger]. Anonymous access is available, but to enable interactive features you will first need to [log in to TrackAbout][] using your TrackAbout credentials.
 
-[log in to TrackAbout]: /public/login.aspx?ReturnUrl=%2fapi%2fdocs%2f
+[log in to TrackAbout]: https://test.trackabout.com/public/login.aspx?ReturnUrl=%2fapi%2fdocs%2f
 
 The documentation describes each API operation, sorted by URI. For each operation, you can view:
 
@@ -108,12 +102,11 @@ The documentation is interactive in that you can send test requests to most endp
 
 Note that the interactive documentation automatically uses your TrackAbout web site session to authenticate your test requests. To construct requests programatically, you will need to add authentication headers as [described below](#authentication). Furthermore, the requests being sent are both validated and processed by the server. Sending non-GET requests will result in created and/or modified data.
 
-<a id="formats"></a>
 ## Formats and Encoding
 
 The TrackAbout API only supports JSON for requests and responses at this time. All requests should either have the request header `Accept: application/json`, or have `format=json` as a query string parameter. When sending data in the request body for a POST or PUT request, send the data in JSON format and add the request header `Content-type: application/json`.
 
-The [Sample Requests](#samplerequests) at the end of this document show examples of correct usage of request headers.
+The [Sample Requests](#sample-requests) at the end of this document show examples of correct usage of request headers.
 
 ### UTF-8 Encoding
 
@@ -127,7 +120,6 @@ The TrackAbout API supports compression for most responses. To request a [compre
 
 [compressed response]: https://en.wikipedia.org/wiki/HTTP_compression
 
-<a id="datatypes"></a>
 ## Basic Data Types
 
 The following table describes each of the basic data types used by the API and how they are identified by the [interactive documentation][swagger]:
@@ -169,16 +161,14 @@ The request JSON should look like this:
 
 If you send value that is not one of the accepted values, the request will fail with status code 400.
 
-<a id="validation"></a>
 ## Validation
 
-Most APIs perform basic validation before the request is processed and will return a 400 error code if any validation fails. The response body will contain information as to what field or fields failed and why. For an example, see the 400 status code in the status code section [below](#statuscodes).
+Most APIs perform basic validation before the request is processed and will return a 400 error code if any validation fails. The response body will contain information as to what field or fields failed and why. For an example, see the 400 status code in the status code section [below](#status-codes-and-errors).
 
 When working with an API for the first time, you can browse the associated validation and required fields directly by going to the [validation documentation][]. This avoids having to send a "dummy" request to the API and receive the validation errors.
 
-[validation documentation]: /api/validationInfo
+[validation documentation]: https://test.trackabout.com/api/validationInfo
 
-<a id="authentication"></a>
 ## Authentication
 
 The TrackAbout API supports Basic Authentication and Token Authentication. Each request must include valid HTTP headers that identify the user with one of these authentication methods. Basic Authentication is appropriate for batch requests or other low volume activity from automated systems; for example, synchronizing order data with a client accounting system. Token Authentication is appropriate for high volume requests or applications in which a human user athenticates using TrackAbout credentials.
@@ -211,7 +201,7 @@ An example of a request with the necessary Basic Authentication headers would th
 
 With Token Authentication, the client sends a single request to the [tokens API endpoint][], which validates a human user's credentials and returns a unique token that can be used for identifying future API requests without resending the password. For Token Authentication, you will need a TrackAbout API Key. Ask TrackAbout Support for help setting this up.
 
-[tokens API endpoint]: /api/docs/#!/tokens/posttokensbasic_post_0
+[tokens API endpoint]: https://test.trackabout.com/api/docs/#!/tokens/posttokensbasic_post_0
 
 To generate and retrieve a token:
 
@@ -260,7 +250,6 @@ To identify by Accounting User ID (an identifier that can be registered in Track
 
 To use this feature, the API endpoint must support impersonation, and the user with which you are authenticating must have the correct permissions assigned in TrackAbout. If you receive a `403 Forbidden` error response, the error message may indicate that the endpoint does not support impersonation or that your API user does not have permission to perform impersonation. Please contact TrackAbout Support to resolve permissions issues.
 
-<a id="standardpatterns"></a>
 ## Standard Patterns
 
 The TrackAbout API makes use of a few standard patterns you will find across multiple endpoints.
@@ -271,20 +260,20 @@ Many requests will return a list of items. The list is wrapped in a response obj
 
 Sample response from truck endpoint. Notice that there are 50 total rows but only 3 are currently returned:
 
-	{
-		"totalRows": 50,
-		"rows": [{
-				"tId": 456,
-				"name": "Little Red Truck"
-			}, {
-				"tId": 123,
-				"name": "New Truck 1"
-			}, {
-				"tId": 789,
-				"name": "New Truck 2"
-			}
-		]
-	}
+    {
+        "totalRows": 50,
+        "rows": [{
+                "tId": 456,
+                "name": "Little Red Truck"
+            }, {
+                "tId": 123,
+                "name": "New Truck 1"
+            }, {
+                "tId": 789,
+                "name": "New Truck 2"
+            }
+        ]
+    }
 
 ### TId and MId
 
@@ -303,21 +292,21 @@ When a response contains information about an object that has its own API endpoi
 
 Below is an example of the response from the assets endpoint for an individual asset. Notice how only the `tId`, `name`, and `mId` are returned for the referenced customer object.
 
-	{
-		"rows": [
-			{
-				"customAssetProperties": [],
-				"customer": {
-					"tId": 12269,
-					"name": "John Doe",
-					"mId": "Doe"
-				},
-				"tId": 123,
-				"tag": "456"
-			}
-		],
-		"totalRows": 1
-	}
+    {
+        "rows": [
+            {
+                "customAssetProperties": [],
+                "customer": {
+                    "tId": 12269,
+                    "name": "John Doe",
+                    "mId": "Doe"
+                },
+                "tId": 123,
+                "tag": "456"
+            }
+        ],
+        "totalRows": 1
+    }
 
 ### Paging
 
@@ -327,7 +316,6 @@ Requests that have the potential for a large number of results support paging. R
 * `Page` determines the specific page of data that the request would like. Page 1 indicatees the first page.
 * `PageSize` determines the number of rows to return per page. The default is 50. Note that requesting larger page sizes can negatively impact the performance and greatly increase the response size.
 
-<a id="customProperties"></a>
 ### Custom Properties
 
 Custom Properties are name-value pairs describing additional client-specific information for a resource. In some `GET` requests, custom properties can be requested by listing the TIds of the custom properties in a query string parameter. The response will include a list of the names, TIds, and values for each requested custom property that is defined for the given resource.
@@ -373,20 +361,19 @@ Some requests also accept a similarly structured list of custom property TIds an
 
 Allows custom properties to be sent in the request as follows:
 
-	{
-	  "items": [
-		{
-		  "mId": "CUSTOMER1",
-		  "name": "CUSTOMER1 Name",
-		  "customProperties": [
-			{ "tId": 4, "value": "custom value" },
-			{ "tId": 7, "value": "123" }
-		  ]
-		}
-	  ]
-	}
+    {
+      "items": [
+        {
+          "mId": "CUSTOMER1",
+          "name": "CUSTOMER1 Name",
+          "customProperties": [
+            { "tId": 4, "value": "custom value" },
+            { "tId": 7, "value": "123" }
+          ]
+        }
+      ]
+    }
 
-<a id="batchRequests"></a>
 ## Batch Requests
 
 Some API endpoints have a `POST /api/some/path/batch` request variation that supports batch processing. Batch requests are useful for creating or updating a large number of entities in TrackAbout, such as for synchronizing data from an accounting system. Batch endpoints use a common pattern for request and response body structure, and typically have some shared processing steps, response semantics, and HTTP status codes.
@@ -449,7 +436,6 @@ The `items` list in the response will have one element for each item in the requ
 
 Note that the status code for this response is `200 OK`, even though there are some validation errors: this means that the batch request as a whole was understood and the server was able to attempt processing every item. Non-200 responses only occur when the entire request is rejected, as described further above, or when there is an unexpected runtime error.
 
-<a id="statuscodes"></a>
 ## Status Codes and Errors
 
 Each response from the TrackAbout API will include a standard numeric [HTTP status code][] that describes the overall result of the operation. The response body may include more details about the result of the operation or any errors encountered. Status codes in the 200&ndash;299 range indicate success, 400&ndash;499 indicate a problem with the content or meaning of the request that the client provided, and 500&ndash;599 indicate a problem with the server.
@@ -472,12 +458,12 @@ The request was successfully processed, and the response body is empty. This may
 
 There is either a problem with the formatting of the json or it may not have passed basic validation rules. For example, when sending the following request:
     
-	POST https://test.trackabout.com/api/trucks/123/assets/loadedAt/987 HTTP/1.1
+    POST https://test.trackabout.com/api/trucks/123/assets/loadedAt/987 HTTP/1.1
     ...
 
-	{
-		"userEntryStartDate": "2013-04-23T18:58:17Z",
-		"userEntryEndDate": "2013-04-23T19:05:16Z",
+    {
+        "userEntryStartDate": "2013-04-23T18:58:17Z",
+        "userEntryEndDate": "2013-04-23T19:05:16Z",
         "assets": {
             "tagged": [
                 {
@@ -494,27 +480,27 @@ The response returned may be similar to the following. Notice how it is indicati
 
 <!-- Comment between list and code block -->
 
-	HTTP/1.1 400 ValidationFailure
-	...
+    HTTP/1.1 400 ValidationFailure
+    ...
 
-	{
-		"responseStatus": {
-			"errorCode": "AssetMustBeIdentified",
-			"message": "Either the tag or serial number must be specified for each asset.",
-			"errors": [
-				{
-					"errorCode": "AssetMustBeIdentified",
-					"fieldName": "Assets.Tagged[0].Tag",
-					"message": "Either the tag or serial number must be specified for each asset."
-				},
-				{
-					"errorCode": "InvalidLocation",
-					"fieldName": "LocationTId",
-					"message": "This field must identify a valid location"
-				}
-			]
-		}
-	}
+    {
+        "responseStatus": {
+            "errorCode": "AssetMustBeIdentified",
+            "message": "Either the tag or serial number must be specified for each asset.",
+            "errors": [
+                {
+                    "errorCode": "AssetMustBeIdentified",
+                    "fieldName": "Assets.Tagged[0].Tag",
+                    "message": "Either the tag or serial number must be specified for each asset."
+                },
+                {
+                    "errorCode": "InvalidLocation",
+                    "fieldName": "LocationTId",
+                    "message": "This field must identify a valid location"
+                }
+            ]
+        }
+    }
 
 ### 401 - Unauthorized
 
@@ -540,7 +526,6 @@ The request is well formed, but was unable to be completed or validated due to b
 
 There was an unexpected problem processing your request. Please contact TrackAbout Support if the problem persists.
 
-<a id="samplerequests"></a>
 ## Sample Requests
 
 > Note: Depending on what client you’re using to form HTTP requests, you may need to put two carriage returns after the headers in a GET request to signify an empty request body.
@@ -597,8 +582,8 @@ Request:
     Connection: close
 
     {
-		"userEntryStartDate": "2013-04-23T18:58:17-05:00",
-		"userEntryEndDate": "2013-04-23T19:05:16-05:00",
+        "userEntryStartDate": "2013-04-23T18:58:17-05:00",
+        "userEntryEndDate": "2013-04-23T19:05:16-05:00",
         "assets": {
             "tagged": [
                 {
@@ -638,4 +623,4 @@ Response:
         ]
     }
 
-[swagger]: /api/docs
+[swagger]: https://test.trackabout.com/api/docs
