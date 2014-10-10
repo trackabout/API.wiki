@@ -1,0 +1,1 @@
+© <span class="year">2014</span>, <a href="https://corp.trackabout.com">TrackAbout, Inc.</a> All rights reserved.
