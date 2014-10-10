@@ -1,34 +1,32 @@
-# TrackAbout API Documentation
-
 ## Table of Contents
 
 ### Introduction and Setup
 
 <ol start="1">
-    <li><a href="#gettingstarted">Getting Started</a></li>
-    <li><a href="#httpvshttps">HTTP vs HTTPS</a></li>
-    <li><a href="#useragent">User Agent</a></li>
+    <li><a href="#getting-started">Getting Started</a></li>
+    <li><a href="#http-vs-https">HTTP vs HTTPS</a></li>
+    <li><a href="#user-agent">User Agent</a></li>
     <li><a href="#security">Security and Data Integrity</a></li>
 </ol>
 
 ### Understanding the API
 
 <ol start="5">
-    <li><a href="#rest">REST Concepts</a></li>
-    <li><a href="#interactivedocumentation">Interactive Documentation</a></li>
-    <li><a href="#formats">Formats and Encoding</a></li>
-    <li><a href="#datatypes">Basic Data Types</a></li>
-	<li><a href="#validation">Validation</a></li>
+    <li><a href="#rest-concepts">REST Concepts</a></li>
+    <li><a href="#interactive-documentation">Interactive Documentation</a></li>
+    <li><a href="#formats-and-encoding">Formats and Encoding</a></li>
+    <li><a href="#basic-data-types">Basic Data Types</a></li>
+    <li><a href="#validation">Validation</a></li>
 </ol>
 
 ### Implementation
 
 <ol start="9">
     <li><a href="#authentication">Authentication</a></li>
-    <li><a href="#standardpatterns">Standard Request/Response Patterns</a></li>
-    <li><a href="#batchRequests">Batch Requests</a></li>
-    <li><a href="#statuscodes">Status Codes and Errors</a></li>
-    <li><a href="#samplerequests">Sample Requests</a></li>
+    <li><a href="#standard-patterns">Standard Request/Response Patterns</a></li>
+    <li><a href="#batch-requests">Batch Requests</a></li>
+    <li><a href="#status-codes-and-errors">Status Codes and Errors</a></li>
+    <li><a href="#sample-requests">Sample Requests</a></li>
 </ol>
 
 <a id="gettingstarted"></a>
