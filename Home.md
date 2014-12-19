@@ -35,6 +35,8 @@
 
 The TrackAbout API provides a REST interface for sending data to TrackAbout, retrieving data, and recording user activity (creating records). This documentation includes requirements for using the API, descriptions of API formats and patterns, and guides and examples for common API interactions.
 
+New API clients will need a TrackAbout test environment, a user account, and an API key. Contact TrackAbout support if you have any questions about this. Please read this entire document thoroughly before starting implementation.
+
 ## HTTP vs. HTTPS
 
 All requests must be made using `https`. The TrackAbout API will not respond to requests made using an `http` URL. 
@@ -514,7 +516,7 @@ You do not have the appropriate permissions to perform the attempted operation, 
 
 ### 404 - Not Found
 
-The resource you are trying to reach does not exist or the url was not properly requested. If the url contains a parameterized value, make sure that you are properly filling the value in.
+The API endpoint does not exist, or a resource identified in the URL does not exist, or the URL is malformed. If the URL contains a parameterized value, make sure that you are correctly setting the value.
 
 ### 406 - Not Acceptable
 
@@ -522,7 +524,7 @@ The resource you are requesting is not available in any formats you supplied in 
 
 ### 422 - Unprocessable Entity
 
-The request is well formed, but was unable to be completed or validated due to business logic constraints, missing data, etc. For example, a value provided in the request body (such as a barcode or lot number) does not match a pattern required by business rules configured for the client.
+The request is well formed, but was unable to be completed or validated due to business logic constraints, missing data, etc. For example, a value provided in the request body (such as a barcode or lot number) does not match a pattern required by business rules configured for the client, or a resource identified in the request body (such as for a location or customer) does not exist in the TrackAbout system.
 
 ### 500 - Internal Server Error
 
