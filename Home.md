@@ -124,6 +124,10 @@ The TrackAbout API supports compression for most responses. To request a [compre
 
 [compressed response]: https://en.wikipedia.org/wiki/HTTP_compression
 
+### Request Compression
+
+The API also has limited support for compressed request body content in POST/PUT/PATCH requests. Only the `gzip` encoding schema is supported. Compress the entire content of the request body and include the header `Content-Encoding: gzip` in the request.
+
 ## Basic Data Types
 
 The following table describes each of the basic data types used by the API and how they are identified by the [interactive documentation][swagger]:
