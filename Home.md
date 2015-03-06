@@ -324,6 +324,14 @@ Requests that have the potential for a large number of results support paging. R
 * `Page` determines the specific page of data that the request would like. Page 1 indicatees the first page.
 * `PageSize` determines the number of rows to return per page. The default is 50. Note that requesting larger page sizes can negatively impact the performance and greatly increase the response size.
 
+### Record-Saving APIs
+
+A variety of POST endpoints are designed for creating records (in other words, saving actions) in TrackAbout. These APIs have a number of common elements:
+
+- Dates: the `userEntryEndDate` is the effective date of the record, typically the date/time at which the user finished the action. `userEntryStartDate` is the start date of the record, the date/time at which the user began
+- Assets: most record saving APIs require one or more assets or hard goods. Unique assets typically have fields for `tag` and `serialNumber`, usually only one is required. An asset's `timeEntered` is the date/time at which the asset was scanned or recorded for the action. Assets may have additional fields as relevant to the specific type of record
+- Dynamic Forms: to utilize TrackAbout's *Dynamic Forms* feature, use the `dynamicFormEntries` field. Each element in the array represents the value of a single form field entered by the user. Consult TrackAbout support for assistance with this feature.
+
 ### Custom Properties
 
 Custom Properties are name-value pairs describing additional client-specific information for a resource. In some `GET` requests, custom properties can be requested by listing the TIds of the custom properties in a query string parameter. The response will include a list of the names, TIds, and values for each requested custom property that is defined for the given resource.
