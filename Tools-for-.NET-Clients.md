@@ -49,7 +49,7 @@ Adapt the following sample code for your project to test the API client:
         {
             var client = new JsonServiceClient(BaseUrl);
             client.UserAgent = UserAgent;
-            client.Headers["X-API-Key"] = ApiKey;
+            client.Headers["X-Api-Key"] = ApiKey;
 
             // This sends a POST /api/tokens request to authenticate
             var tokenRequest = new Tokens {
@@ -67,7 +67,7 @@ Adapt the following sample code for your project to test the API client:
         {
             var client = new JsonServiceClient(BaseUrl);
             client.UserAgent = UserAgent;
-            client.Headers["X-API-Key"] = ApiKey;
+            client.Headers["X-Api-Key"] = ApiKey;
 
             // This configures the Authorization HTTP header
             client.SetCredentials("<username>", "<password>");
