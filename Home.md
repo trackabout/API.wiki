@@ -321,7 +321,7 @@ Below is an example of the response from the assets endpoint for an individual a
 Requests that have the potential for a large number of results support paging. Requests that support paging note this in their associated documentation on the docs page. There are 3 query string parameters that control the result set.
 
 * `Paging` determines whether or not paging is enabled. This must be set to true to use the other options. The default setting is true because non-paged results can take a much longer time to run and can create very large responses.
-* `Page` determines the specific page of data that the request would like. Page 1 indicatees the first page.
+* `Page` determines the specific page of data that the request would like. Page 1 indicates the first page.
 * `PageSize` determines the number of rows to return per page. The default is 50. Note that requesting larger page sizes can negatively impact the performance and greatly increase the response size.
 
 ### Record-Saving APIs
