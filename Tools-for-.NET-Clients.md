@@ -2,8 +2,8 @@ For clients of the TrackAbout API who using the .NET framework, TrackAbout provi
 
 ## Requirements
 
-- Visual Studio 2012 or 2013
-- .NET Framework version 4 or 4.5, or Mono/Xamarin frameworks for Android/iOS
+- Visual Studio 2012 or newer
+- .NET Framework version 4 or newer, or Mono/Xamarin frameworks for Android/iOS
 
 ## Step 1: Install ServiceStackVS
 
