@@ -1,5 +1,5 @@
 # TrackAbout API Documentation
-_This is our in-depth documentation, for an overview of API endpoints please see our [Interactive API Reference](https://trackabout.com/api/docs/)._
+_This is our in-depth documentation, for an overview of API endpoints please see our [Interactive API Reference](https://www.trackabout.com/api/docs/)._
 ## Table of Contents
 
 ### Introduction and Setup
